@@ -1,0 +1,16 @@
+# systemd user unit: keeps the 24/7 Claude Code tmux session alive across reboots.
+#   cp deploy/claude-web-tmux.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now claude-web-tmux
+#   loginctl enable-linger $USER   # so user units run without an active login
+[Unit]
+Description=claude-anywhere: 24/7 Claude Code tmux session
+
+[Service]
+Type=forking
+Environment=CLAUDE_WEB_SESSION=claude-web
+ExecStart=/usr/bin/tmux new-session -d -s claude-web -c %h "while true; do claude; sleep 2; done"
+ExecStop=/usr/bin/tmux kill-session -t claude-web
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

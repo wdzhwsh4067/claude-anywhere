@@ -1,0 +1,19 @@
+# systemd user unit: the web console itself.
+#   1. edit CLAUDE_WEB_TOKEN and WorkingDirectory below
+#   2. cp deploy/claude-anywhere.service ~/.config/systemd/user/
+#   3. systemctl --user daemon-reload && systemctl --user enable --now claude-anywhere
+[Unit]
+Description=claude-anywhere: web console for tmux-hosted Claude Code
+After=claude-web-tmux.service
+Wants=claude-web-tmux.service
+
+[Service]
+WorkingDirectory=%h/claude-anywhere
+Environment=CLAUDE_WEB_TOKEN=CHANGE-ME-TO-A-LONG-RANDOM-STRING
+Environment=PORT=8091
+ExecStart=/usr/bin/python3 -m uvicorn app:app --host 127.0.0.1 --port 8091
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
