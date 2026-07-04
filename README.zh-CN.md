@@ -7,6 +7,7 @@
 账号永远待在一台固定的海外服务器上，从此不再"满世界漂移"；
 而你，用任何设备的浏览器——包括手机——随时随地指挥它干活。
 
+[![CI](https://github.com/wdzhwsh4067/claude-anywhere/actions/workflows/ci.yml/badge.svg)](https://github.com/wdzhwsh4067/claude-anywhere/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![后端](https://img.shields.io/badge/%E5%90%8E%E7%AB%AF-1个文件_约200行-orange.svg)](app.py)
@@ -15,7 +16,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img src="docs/screenshot.svg" width="840" alt="claude-anywhere 网页控制台"/>
+<img src="docs/demo.gif" width="840" alt="claude-anywhere 网页控制台演示"/>
 
 </div>
 
@@ -159,6 +160,10 @@ python3 -m uvicorn app:app --host 127.0.0.1 --port 8091
 - [ ] Claude 干完活 / 提问时推送通知
 - [ ] 界面里管理多个 tmux 会话（一个项目一个）
 - [ ] PWA manifest，手机体验更像原生 App
+
+## Star 增长曲线
+
+[![Star History Chart](https://api.star-history.com/svg?repos=wdzhwsh4067/claude-anywhere&type=Date)](https://star-history.com/#wdzhwsh4067/claude-anywhere&Date)
 
 ## 许可证
 

@@ -1,0 +1,13 @@
+{
+  "name": "Claude Anywhere",
+  "short_name": "Claude",
+  "description": "Drive your 24/7 tmux-hosted Claude Code from any device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    { "src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

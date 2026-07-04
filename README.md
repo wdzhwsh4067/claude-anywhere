@@ -7,6 +7,7 @@
 Your Claude account lives on one stable server and never moves.
 You reach it from any browser, on any device, anywhere — phone included.
 
+[![CI](https://github.com/wdzhwsh4067/claude-anywhere/actions/workflows/ci.yml/badge.svg)](https://github.com/wdzhwsh4067/claude-anywhere/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![Backend](https://img.shields.io/badge/backend-1_file,_~200_lines-orange.svg)](app.py)
@@ -15,7 +16,7 @@ You reach it from any browser, on any device, anywhere — phone included.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img src="docs/screenshot.svg" width="840" alt="claude-anywhere web console"/>
+<img src="docs/demo.gif" width="840" alt="claude-anywhere web console demo"/>
 
 </div>
 
@@ -159,6 +160,10 @@ It's ~200 lines of Python and ~200 of HTML/JS — read it in one sitting, then P
 - [ ] Push notification when Claude finishes / asks a question
 - [ ] Multiple tmux sessions (one per project) in the UI
 - [ ] Basic mobile PWA manifest
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=wdzhwsh4067/claude-anywhere&type=Date)](https://star-history.com/#wdzhwsh4067/claude-anywhere&Date)
 
 ## License
 

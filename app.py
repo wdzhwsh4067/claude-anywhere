@@ -20,6 +20,7 @@ from collections import deque
 from datetime import datetime
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 TOKEN = os.environ.get("CLAUDE_WEB_TOKEN") or ""
@@ -35,6 +36,7 @@ CLAUDE_CMD = os.environ.get("CLAUDE_CMD", "claude")
 CLAUDE_LOOP = f"while true; do {CLAUDE_CMD}; sleep 2; done"
 HERE = os.path.dirname(os.path.abspath(__file__))
 app = FastAPI()
+app.mount("/static", StaticFiles(directory=os.path.join(HERE, "static")), name="static")
 
 def check(tok):
     if not tok or not hmac.compare_digest(tok, TOKEN):

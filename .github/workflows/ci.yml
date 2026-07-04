@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install fastapi uvicorn httpx
+      - name: Syntax checks
+        run: |
+          python -m py_compile app.py
+          bash -n setup.sh
+      - name: API smoke test
+        run: |
+          sudo apt-get install -y -q tmux
+          tmux new-session -d -s claude-web "sleep 600"
+          export CLAUDE_WEB_TOKEN=ci-test-token
+          python -m uvicorn app:app --port 8091 &
+          sleep 3
+          curl -sf http://127.0.0.1:8091/api/health
+          curl -sf http://127.0.0.1:8091/ | grep -q "Claude Anywhere"
+          curl -sf http://127.0.0.1:8091/static/manifest.webmanifest | grep -q '"name"'
+          curl -sf -H "X-Token: ci-test-token" http://127.0.0.1:8091/api/windows | grep -q '"session"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Token: wrong' http://127.0.0.1:8091/api/screen)" = "401"
+          curl -sf -H "X-Token: ci-test-token" -X POST http://127.0.0.1:8091/api/send \
+            -H 'Content-Type: application/json' -d '{"text":"echo ci","target":"claude-web:0.0"}' | grep -q '"ok":true'
