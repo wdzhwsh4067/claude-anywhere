@@ -16,7 +16,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-<img src="docs/demo.gif" width="840" alt="claude-anywhere 网页控制台演示"/>
+<img src="docs/demo-zh.gif" width="840" alt="claude-anywhere 网页控制台演示"/>
 
 </div>
 
@@ -35,6 +35,11 @@
 在一台小服务器上装好 Claude Code，登录**一次**，用 tmux 让它 7×24 小时常驻；然后通过一个带口令的小网页跟它对话。在 Anthropic 看来，你的账号是模范用户：永远同一台机器、同一个 IP、同一个时区。在你看来，Claude Code 变成了一个网站：任何设备、任何网络直接打开，不需要梯子、不需要 SSH 客户端、不需要断线重连。
 
 > 这套配置我们跑了 6 个月：**0 封号、0 警告**，还多了个新习惯——睡前躺床上派活，早上醒来收工。☕
+
+<div align="center">
+<img src="docs/mobile-zh.gif" width="300" alt="睡前手机派活，早上醒来已完成"/>
+<br><sub><i>睡前手机点个任务 · Claude 在服务器上通宵干活 · 早上醒来已上线</i></sub>
+</div>
 
 ## 工作原理
 

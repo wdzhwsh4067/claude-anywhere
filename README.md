@@ -36,6 +36,11 @@ Install Claude Code on one small VPS. Log in **once**. Keep it alive 24/7 inside
 
 > Running this setup for 6 months: **0 bans, 0 warnings**, and a new habit of assigning tasks from bed and waking up to finished work. ☕
 
+<div align="center">
+<img src="docs/mobile.gif" width="300" alt="assign a task from your phone at night, wake up to it done"/>
+<br><sub><i>Tap a task in before bed · Claude works on the server all night · wake up to it shipped</i></sub>
+</div>
+
 ## How it works
 
 No agents, no daemons on your devices, no database, no build step. The whole trick is ~200 lines of Python wrapping two tmux commands:
